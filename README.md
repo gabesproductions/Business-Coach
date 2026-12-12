@@ -1,4 +1,4 @@
-# startup-growth
+﻿# startup-growth
 
 Open-source Claude Code skills for startup validation and growth. Keep your goals, experiments and weekly decisions in plain markdown files in your project, and let Claude help you run the work.
 
@@ -62,4 +62,4 @@ Issues and pull requests are welcome. Good first contributions: a new skill for 
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Business Coach.
