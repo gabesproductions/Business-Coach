@@ -62,4 +62,4 @@ Issues and pull requests are welcome. Good first contributions: a new skill for 
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Business Coach.
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Ready Visuals.

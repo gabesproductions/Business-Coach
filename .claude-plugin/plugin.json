@@ -2,7 +2,7 @@
   "name": "startup-growth",
   "version": "0.1.0",
   "description": "Open-source Claude Code skills for startup validation, growth experiments, weekly metrics reviews, pricing, investor updates and launches. Keeps your goals and decisions in plain markdown files in your project.",
-  "author": { "name": "Business Coach" },
+  "author": { "name": "Ready Visuals" },
   "license": "MIT",
   "keywords": ["startup", "growth", "marketing", "validation", "pricing", "founder", "productivity"]
 }
