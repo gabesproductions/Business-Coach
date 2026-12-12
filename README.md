@@ -1,58 +1,92 @@
-﻿# startup-growth
+﻿# startup-growth: AI startup validation and growth skills for Claude Code
 
-Open-source Claude Code skills for startup validation and growth. Keep your goals, experiments and weekly decisions in plain markdown files in your project, and let Claude help you run the work.
+**startup-growth** is a free, open-source Claude Code plugin for founders. It helps you validate a startup idea, plan growth experiments with clear kill criteria, run a weekly growth review, check pricing, draft investor updates and plan product launches. Your goals and decisions live in plain markdown files in your own project, so you can read, edit and version them.
 
-## What's included
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-| Skill | Use it for |
+## Why use it
+
+- **Validate before you build.** Find the riskiest assumption in your idea and the cheapest test for it.
+- **Run growth experiments that can fail cleanly.** Every test gets one hypothesis, one primary metric, a guardrail and kill criteria written before it starts.
+- **Review growth every week in 20 minutes.** A scorecard against your targets, experiment verdicts and three decisions for next week.
+- **Keep a written record.** Decisions and experiment results stay in your project, so you can see why you did what you did.
+- **Stay in control of your data.** Everything is local markdown. Nothing is sent anywhere.
+
+## Skills
+
+| Skill | What it does |
 |---|---|
-| `growth-setup` | Create the `growth/` workspace and your founder profile |
-| `validate-idea` | Pressure-test an idea and design the cheapest test |
-| `growth-experiment` | Plan one experiment with hypothesis, metric and kill criteria |
-| `growth-review` | Weekly scorecard, experiment verdicts and three decisions |
-| `pricing-check` | Unit economics, price options and a pricing test |
-| `investor-update` | Monthly update draft, saved for you to send |
-| `launch-checklist` | Launch plan with owners, dates and a readiness gate |
+| `/growth-setup` | Creates the `growth/` workspace and your founder profile |
+| `/validate-idea` | Pressure-tests an idea and designs the cheapest test for its riskiest assumption |
+| `/growth-experiment` | Plans one experiment with hypothesis, metrics, sample size and kill and scale criteria |
+| `/growth-review` | Weekly scorecard, experiment verdicts, the bottleneck and three decisions |
+| `/pricing-check` | Unit economics, up to three price options and a pricing test |
+| `/investor-update` | Drafts a monthly investor or stakeholder update and saves it for you to send |
+| `/launch-checklist` | Launch plan with owners, dates, a readiness gate and day-7 and day-30 reviews |
 
-A session-start hook reads `growth/profile.md` and `growth/experiments.md` in your project, if they exist, so Claude starts with your targets and running tests.
+A session-start hook reads `growth/profile.md` and `growth/experiments.md` when they exist, so Claude starts each session with your targets and running tests.
 
-## Install
+## Quick start
 
-Requires [Claude Code](https://docs.claude.com/claude-code) and Node.js (used by the session-start hook).
+**1. Install Claude Code and Node.js.** The session-start hook uses Node.js.
 
-From a clone of this repo, point Claude Code at the plugin folder for a local test:
+**2. Get the plugin.** To try it from a local clone:
 
 ```powershell
 claude --plugin-dir "D:\Projects\startup-growth-plugin"
 ```
 
-To install from GitHub once this repo is published, add it as a marketplace and install the plugin with Claude Code's `/plugin` command. The exact commands depend on your Claude Code version; check the current plugin docs.
+To install from GitHub, add the repo as a plugin marketplace and install `startup-growth` with Claude Code's `/plugin` command. The exact steps depend on your Claude Code version, so check the current plugin documentation.
 
-## Start
-
-In your project folder, run:
+**3. Set up your workspace.** In your project folder, run:
 
 ```
 /growth-setup
 ```
 
-Claude asks a few questions and writes `growth/profile.md`. Then try `/validate-idea` or `/growth-review`.
+Claude asks a few questions and writes `growth/profile.md`.
+
+**4. Start working.** Try `/validate-idea` on a new idea, or `/growth-review` once you have customers and numbers.
+
+## FAQ
+
+### What is startup-growth?
+
+A set of Claude Code skills that help founders run the work of early-stage growth: testing ideas, running experiments, reviewing metrics, pricing, investor updates and launches. It is a plugin for [Claude Code](https://docs.claude.com/claude-code).
+
+### Is it free?
+
+Yes. The code is MIT-licensed, so you can use, modify and redistribute it, including commercially, with the copyright notice kept.
+
+### Does it send my data anywhere?
+
+No. The plugin reads and writes files only inside the `growth/` folder of your project. It stores no credentials. The session-start hook is short and read-only, so you can check it yourself in `hooks/session-start.js`.
+
+### Does it work without customers yet?
+
+Yes. Start with `/validate-idea` and `/growth-experiment`. The weekly review needs numbers, and it marks any missing metric as "no data" rather than guessing.
+
+### Does Claude make up numbers?
+
+It is designed not to. The skills mark missing values as missing, flag unsourced market claims as unverified, and do not change experiment targets after a test starts. You still need to check the outputs against your own data.
+
+### Can I use it for something other than startups?
+
+The method works for any small team running growth experiments, such as a side project, a small service business or a product team. The templates assume a product with customers, so you may need to adapt the labels.
 
 ## Your data
 
 Everything lives in `growth/` in your project, as markdown:
 
-- `growth/profile.md`: company, customer, goals, north-star metric
-- `growth/experiments.md`: experiment log with kill criteria
+- `growth/profile.md`: company, customer, goals and north-star metric
+- `growth/experiments.md`: experiment log with kill and scale criteria
 - `growth/decisions.md`: weekly review entries
 - `growth/updates/`: investor update drafts
 - `growth/launches/`: launch checklists
 
-The plugin only reads and writes files inside `growth/`. It does not send anything anywhere, and it does not store credentials. Check the hook in `hooks/session-start.js`; it is short and read-only.
+## Method and white papers
 
-## White papers
-
-The method behind the skills is written up in [docs/whitepapers](docs/whitepapers/README.md):
+The reasoning behind the skills is written up in [docs/whitepapers](docs/whitepapers/README.md):
 
 1. [A Weekly Operating Rhythm for Growth](docs/whitepapers/01-weekly-growth-operating-rhythm.md)
 2. [Validating an Idea Before You Build It](docs/whitepapers/02-validating-an-idea-before-building.md)
@@ -60,13 +94,17 @@ The method behind the skills is written up in [docs/whitepapers](docs/whitepaper
 
 ## Design rules
 
-- One metric per experiment, plus a guardrail. Kill and scale criteria are written before the test starts.
-- Claude marks missing numbers as missing rather than estimating them.
+- One primary metric per experiment, plus a guardrail. Kill and scale criteria are written before the test starts.
+- Missing numbers stay missing. Nothing is estimated silently.
 - Investor updates are drafted and saved, never sent.
 
 ## Contributing
 
-Issues and pull requests are welcome. Good first contributions: a new skill for a specific playbook, a template, or a tutorial. Keep skills to one job, with a clear output and explicit rules.
+Issues and pull requests are welcome. Good first contributions are a new skill for a specific playbook, a template, a tutorial or a fix to a white paper. Keep skills to one job, with a clear output and explicit rules.
+
+## Keywords
+
+startup validation, growth experiments, weekly growth review, startup metrics, north-star metric, kill criteria, pricing strategy, investor update template, launch checklist, founder tools, Claude Code plugin, AI for startups
 
 ## License
 
