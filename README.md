@@ -50,6 +50,14 @@ Everything lives in `growth/` in your project, as markdown:
 
 The plugin only reads and writes files inside `growth/`. It does not send anything anywhere, and it does not store credentials. Check the hook in `hooks/session-start.js`; it is short and read-only.
 
+## White papers
+
+The method behind the skills is written up in [docs/whitepapers](docs/whitepapers/README.md):
+
+1. [A Weekly Operating Rhythm for Growth](docs/whitepapers/01-weekly-growth-operating-rhythm.md)
+2. [Validating an Idea Before You Build It](docs/whitepapers/02-validating-an-idea-before-building.md)
+3. [Growth Experiments With Kill Criteria](docs/whitepapers/03-experiments-with-kill-criteria.md)
+
 ## Design rules
 
 - One metric per experiment, plus a guardrail. Kill and scale criteria are written before the test starts.
