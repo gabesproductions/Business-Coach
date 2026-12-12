@@ -1,0 +1,13 @@
+{
+  "name": "startup-growth-marketplace",
+  "owner": {
+    "name": "startup-growth contributors"
+  },
+  "plugins": [
+    {
+      "name": "startup-growth",
+      "source": "./",
+      "description": "Startup validation, growth experiments, weekly metrics reviews, pricing, investor updates and launch checklists for Claude Code."
+    }
+  ]
+}
