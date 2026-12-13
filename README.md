@@ -30,13 +30,20 @@ A session-start hook reads `growth/profile.md` and `growth/experiments.md` when 
 
 **1. Install Claude Code and Node.js.** The session-start hook uses Node.js.
 
-**2. Get the plugin.** To try it from a local clone:
+**2. Install the plugin.** In a Claude Code session, add this repo as a plugin marketplace, then install the plugin:
 
-```powershell
-claude --plugin-dir "D:\Projects\startup-growth-plugin"
+```
+/plugin marketplace add gabesproductions/Business-Coach
+/plugin install startup-growth@startup-growth-marketplace
 ```
 
-To install from GitHub, add the repo as a plugin marketplace and install `startup-growth` with Claude Code's `/plugin` command. The exact steps depend on your Claude Code version, so check the current plugin documentation.
+To try it from a local clone without installing, start Claude Code with the plugin folder:
+
+```
+claude --plugin-dir path/to/Business-Coach
+```
+
+If a command isn't recognized, update Claude Code and check the [plugin install docs](https://code.claude.com/docs/en/plugins/install).
 
 **3. Set up your workspace.** In your project folder, run:
 
